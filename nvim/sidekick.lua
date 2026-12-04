@@ -1,5 +1,5 @@
 -- Agent splits: agent TUIs (claude, pi, ...) in a pane labeled "agent:<name>".
--- nvim's sidekick drives these through ~/.config/nvim/lua/sidekick_rex.lua.
+-- nvim's sidekick drives these through ~/.config/nvim/lua/rex/sidekick.lua.
 
 local TERMINAL = "com.superlogical.terminal"
 local origins = {} -- agent block -> { block = pane it was opened from, nvim = { progpath, servername } }
