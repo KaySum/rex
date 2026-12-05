@@ -22,9 +22,7 @@ local function confirmed(name, title, action, needs_confirm)
     name  = name,
     title = title,
     run   = function(ctx)
-      -- If the check itself fails, ask rather than leave the key dead.
-      local ok, needs = pcall(needs_confirm, ctx.block_id)
-      if not ok or needs then
+      if needs_confirm(ctx.block_id) then
         -- "No" comes first so Return on its own keeps the pane open.
         local choice = rex.ui.pick{ title = title .. "?", items = { { id = "no", title = "No" }, { id = "yes", title = "Yes" } } }
         if choice ~= "yes" then return end
